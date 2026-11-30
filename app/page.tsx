@@ -52,13 +52,19 @@ export default function Home() {
     "NodeMailer": Mail,
     "REST APIs": Network,
   }
-  const about = ["Full-Stack Dev, currently working as intern at AI.Prof.", "Spend way too much time solving problems on LeetCode and GeeksforGeeks — mostly for the addiction, sometimes for the sanity.", "I like building things that actually work, not just things that look good in a demo."]
+  const about = ["Full-Stack Dev, currently working as intern at AI.Prof.", "Spend way too much time solving problems on LeetCode and GeeksforGeeks - mostly for the addiction, sometimes for the sanity.", "I like building things that actually work, not just things that look good in a demo."]
   const workExp = [
     {
       name: "AI.Prof",
       role: "Full Stack AI Intern",
-      contributions: ["Built and shipped 10+ production features, including a code submission pipeline that cut execution time by up to 83%.", "Implemented MySQL-backed execution for the SQL Playground and optimized MongoDB storage, reducing document size by 10x.", "Automated driver-code and starter-code generation across all languages."],
-      logo: "./AIPROF.png",
+      contributions: [
+        "Built and shipped 50+ production features, including a code submission pipeline that cut execution time by up to 83% through batching, async handling, and early termination.",
+        "Implemented MySQL-backed execution for the SQL Playground and optimized MongoDB storage, reducing document size by 10x.",
+        "Automated driver-code and starter-code generation across all languages, backing 150 validated coding problems.",
+        "Revamped the ATS and AmbitOS UI across 74 screens with reusable components, TanStack Query caching, and Server-Sent Events, and cut audit-log payloads by 96% with server-side pagination.",
+        "Built the ATS coding round end to end, with batched test execution, keystroke-level session replay for recruiters, and proctoring telemetry feeding an automated integrity score.",
+        "Replaced JWT with Redis-backed tokens, secured the Careers pipeline with rate limiting and Turnstile, and scoped 90 API endpoints by tenant. 110 PRs merged.",
+      ], logo: "./AIPROF.png",
       techStack: ["React.js", "Next.js", "Typescript", "FastAPI", "MySQL"],
       duration: "May 2026 - Present",
       workmode: "Hyderabad",
@@ -192,7 +198,7 @@ export default function Home() {
               <div className="flex justify-between gap-2">
                 <div className="flex gap-2">
                   <div className="w-12 h-12 rounded-full border border-gray-300 shrink-0 overflow-hidden flex items-center justify-center">
-                    <img src={item.logo} alt={item.name} className="w-full h-full object-contain px-0.5 grayscale brightness-50 hover:grayscale-0 hover:brightness-100 transition-all duration-300" />
+                    <img src={item.logo} alt={item.name} className="w-full h-full object-contain px-0.5 transition-all duration-300" />
                   </div>
                   <div>
                     <div className="flex gap-2 items-center">
@@ -232,7 +238,7 @@ export default function Home() {
               <div className="flex justify-between gap-2">
                 <div className="flex gap-2">
                   <div className="w-11 h-11 rounded-full border border-gray-300 px-1 py-1 shrink-0 overflow-hidden flex items-center justify-center">
-                    <img src={item.logo} alt={item.name} className="w-full h-full object-contain grayscale brightness-50 hover:grayscale-0 hover:brightness-100 transition-all duration-300" />
+                    <img src={item.logo} alt={item.name} className="w-full h-full object-contain  transition-all duration-300" />
                   </div>
                   <div>
                     <div className="flex gap-2 items-center">
@@ -263,7 +269,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2">
             {projects.map((item, ind) => (
               <div className="border border-gray-300 mr-1 ml-1 mb-2 mt-2 rounded-md hover:shadow-xl cursor-pointer" key={ind} onClick={() => router.push(`/${item.name.toLowerCase()}`)}>
-                <img className="w-full object-contain rounded-t-md grayscale-95 hover:grayscale-90 hover:brightness-100 " src={item.hero} alt={item.name} />
+                <img className="w-full object-contain rounded-t-md grayscale-50 hover:grayscale-0 hover:brightness-100 " src={item.hero} alt={item.name} />
                 <div className="p-2 space-y-3">
                   <div className="flex items-center justify-between">
                     <p className="font-semibold">{item.name}</p>

@@ -1,7 +1,8 @@
 "use client"
 import { useParams } from "next/navigation"
 import Link from "next/link"
-import { ChevronLeft } from "lucide-react"
+import { ChevronLeft, Code2 } from "lucide-react"
+import { FaGithub } from "react-icons/fa6"
 import { useEffect } from "react";
 export default function ProjectDetails() {
     const params = useParams();
@@ -148,9 +149,19 @@ export default function ProjectDetails() {
                                 }
                             </div>
                             <div className="fixed z-10 left-1/2 -translate-x-1/2 items-center bottom-6 bg-white/80 backdrop-blur-md border border-gray-200 shadow-xl px-4 py-2 rounded-full flex gap-4 transition-all duration-300">
-                                {projects[slug].github && <a href={projects[slug].github} target="_blank" className="text-md font-semibold cursor-pointer">Github</a>}
+                                {projects[slug].github &&
+                                    <span className="flex gap-2 items-center cursor-pointer" onClick={() => window.open(projects[slug].github, "_blank")}>
+                                        <FaGithub />
+                                        <p className="text-md font-semibold cursor-pointer">Github</p>
+                                    </span>
+                                }
                                 {projects[slug].demo && projects[slug].github && <div className="border-l border-gray-300 h-6" />}
-                                {projects[slug].demo && <a href={projects[slug].demo} target="_blank" className="text-md font-semibold cursor-pointer">Demo</a>}
+                                {projects[slug].demo &&
+                                    <span className="flex gap-2 items-center cursor-pointer" onClick={() => window.open(projects[slug].demo, "_blank")}>
+                                        <Code2 size={18} />
+                                        <p className="text-md font-semibold cursor-pointer">Demo</p>
+                                    </span>
+                                }
                             </div>
                         </>
                         :
